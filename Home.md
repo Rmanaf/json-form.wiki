@@ -1,67 +1,23 @@
-JSON Form Generator
-============
+# JSON Form Generator
 
-About
------------------------
+The JSON Form Generator is a powerful JavaScript library that simplifies the process of creating dynamic forms from JSON data. With this library, developers can effortlessly generate forms with various input parameters.
 
-The JSON Form Generator is a library that allows you to create dynamic forms from JSON schemas. It supports validation, customization, and events, and can be used with React, Angular, Vue, or plain HTML.
+## Features
 
-Installation
-------------------------
+* The JSON Form Generator takes input data and a schema to dynamically create forms with the specified input parameters and configurations. This saves developers significant time and effort compared to manual form creation.
 
-You can choose one of the following options to install the JSON Form Generator:
+* The schema defines various options for the form, including templates for input elements, labels, sections, and more. This allows developers to control the appearance and behavior of the form with ease.
 
-### Install via NPM
+* The library supports input validation, ensuring that the data entered in the form meets the specified criteria. This helps to maintain data integrity and enhance the overall user experience.
 
-To install the JSON Form Generator using NPM, run the following command in your project's root directory:
+* JSON Form Generator can be integrated with popular frontend frameworks like React, Angular, Vue, or used directly in plain HTML applications, making it adaptable to diverse development environments.
 
-```bash 
-npm install @rmanaf/json-form
-```
+## Use Cases
 
-### From CDN
+* Quickly generate user registration forms with various input fields like name, email, password, etc., along with validation rules.
 
-To include the JSON Form Generator directly in your HTML document using a CDN, add the following script tag within the `<head>` tag of your HTML document:
+* Create dynamic survey forms with multiple choice questions, text fields, and other input types tailored to specific survey requirements.
 
-```html 
-<script src="//cdn.jsdelivr.net/npm/@rmanaf/json-form@latest/dist/json-form.min.js" 
-   integrity="sha384-N28VE3JJ2hagxOm91YJ7uqrSYIHF+V/qKhshxwo2+oh9OMuIidDUWxACmgec10C5"
-   crossorigin="anonymous" ></script>
-```
+* Implement contact forms with proper input validation to collect user feedback and inquiries seamlessly.
 
-### Download the Repository
-
-Alternatively, you can download the entire repository and upload the `dist` folder to your server. To clone the repository, run the following command in your terminal or command prompt:
-
-```bash 
-gh repo clone rmanaf/json-form
-```
-
-**Note:** The `gh` command-line tool is required for the above command. If you don't have it installed, follow the instructions below.
-
-Installing `gh` Command-Line Tool
----------------------------------
-
-If you don't have the `gh` command-line tool installed, you can install it by following these steps:
-
-### On macOS:
-
-1.  Open Terminal.
-2.  Check if Homebrew is installed by running `brew --version`.
-3.  If Homebrew is not installed, follow the installation instructions on the [Homebrew website](https://brew.sh/).
-4.  Install `gh` using Homebrew:
-
-```bash 
-brew install gh
-```
-
-### On Windows:
-
-1.  Download the Windows installer for `gh` from the [GitHub releases page](https://github.com/cli/cli/releases).
-2.  Run the installer and follow the installation instructions.
-
-### On Linux:
-
-1.  Visit the [GitHub releases page](https://github.com/cli/cli/releases) to find the appropriate installation method for your Linux distribution.
-
-After installing the `gh` command-line tool, you can proceed with cloning the JSON Form Generator repository.
+* Effortlessly build complex forms for data entry tasks, including large datasets and multi-step forms.

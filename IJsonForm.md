@@ -1,5 +1,3 @@
-# Methods
-
 The `IJsonForm` interface defines the methods available for interacting with a JsonForm instance.
 
 ## Getters

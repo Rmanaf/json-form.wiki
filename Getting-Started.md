@@ -2,7 +2,7 @@
 
 ## Installation
 
-You can choose one of the following options to install the JSON Form Generator:
+You can choose one of the following options to instalmel the JSON Form Generator:
 
 ### Install via NPM
 
@@ -151,46 +151,6 @@ new JsonForm(data: string | object, options?: object, target?: string);
         
 *   `target` (optional): Json Form Generator will automatically print the form values in the target element. You can use it for debugging or sending JSON through a form.
 
-***
-
-Methods
--------
-
-### JsonForm::update() : void
-
-Regenerates the form using the current data.
-
-### JsonForm::destroy() : void
-
-It can be used to destroy the form (All fields will be removed).
-
-### JsonForm::data() : any
-
-Returns the current data.
-
-### JsonForm::raw() : any
-
-Returns the original data (the initial data).
-
-### JsonForm::reset( model: string = "" ) : any
-
-Resets the data to the initial state. If a model is provided, it will only reset the data corresponding to that model.
-
-### JsonForm::resetAll() : any
-
-Resets all data to the initial state.
-
-### JsonForm::addEventListener( type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions ) : void
-
-Attaches an event handler to the form.
-
-### JsonForm::model() : string
-
-Returns the model.
-
-### JsonForm::hasModel() : boolean
-
-Checks if the model is set.
 
 ***
 
@@ -212,25 +172,6 @@ Fires when there are changes in the data used for form generation.
 ### json-form.update.target
 
 Fires when there are changes in the target element where the form content is being printed.
-
-***
-
-Filters
--------
-
-### JsonForm::updateTarget( value: string ): string
-
-Use this filter when you need to change the value that is placed on the target element where the form content is being printed. This allows you to customize the output value displayed in the target element.
-
-### JsonForm::updateData( args: { path, value, type } ): any
-
-Use this filter when you want to manipulate data values during form generation. The `args` parameter is an object that contains the following properties:
-
-*   `path`: The path of the data property being processed.
-*   `value`: The current value of the data property.
-*   `type`: The type of the data property.
-
-By utilizing this filter, you can modify the data values dynamically before they are used to generate the form, allowing for advanced data manipulation.
 
 --------------
 

@@ -1,5 +1,3 @@
-# Getting Started with JSON Form Generator
-
 ## Installation
 
 You can choose one of the following options to instalmel the JSON Form Generator:
@@ -150,29 +148,3 @@ new JsonForm(data: string | object, options?: object, target?: string);
     *   `events`: (object, default: { "_" : "keyup keypress blur change", "_\-number" : "keyup keypress blur change mouseup" }) The input events. You can define custom events for specific inputs.
         
 *   `target` (optional): Json Form Generator will automatically print the form values in the target element. You can use it for debugging or sending JSON through a form.
-
-
-***
-
-Events
-------
-
-### init
-
-Fires when the form is initialized.
-
-### json-form.update
-
-Fires when the form is regenerated using the current data.
-
-### json-form.update.data
-
-Fires when there are changes in the data used for form generation.
-
-### json-form.update.target
-
-Fires when there are changes in the target element where the form content is being printed.
-
---------------
-
-With this guide, you should now be able to get started with JSON Form Generator and create dynamic forms based on your JSON data. Happy form generation!

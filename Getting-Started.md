@@ -16,7 +16,7 @@ To include the JSON Form Generator directly in your HTML document using a CDN, a
 
 ```html 
 <script src="//cdn.jsdelivr.net/npm/@rmanaf/json-form@latest/dist/json-form.min.js" 
-   integrity="sha384-N28VE3JJ2hagxOm91YJ7uqrSYIHF+V/qKhshxwo2+oh9OMuIidDUWxACmgec10C5"
+   integrity="sha384-RrJUC2mi2LWZSkCAmunhL+PRNga7t5xIbiSa3JZmNzEsP/dLbl8/TfVQ6Ddyu8bb"
    crossorigin="anonymous" ></script>
 ```
 
@@ -62,20 +62,20 @@ After installing the `gh` command-line tool, you can proceed with cloning the JS
 
 ## Usage
 
-To get started with JSON Form Generator, you can use the `JsonForm` constructor to create a new instance. The constructor takes three parameters:
+To get started with JSON Form Generator, you can use the `JsonForm.create` function to create a new instance. The function takes three parameters:
 
 ```js
-new JsonForm(data: string | object, options?: object, target?: string);
+JsonForm.create(data: string | object, options?: object, target?: string);
 ```
 
 *   `data`: This can be either a JSON string or an object containing the data that you want to use for form generation.
     ```js 
     // For example, you can create an instance using a JSON string:
-    const editor_1 = new JsonForm('{ "key": "value" }');
+    const editor_1 = JsonForm.create('{ "key": "value" }');
 
     // Or you can create an instance using an object:
     var data = { "key": "value" }; 
-    const editor_2 = new JsonForm(data);
+    const editor_2 = JsonForm.create(data);
     ```
 
 *   `options`: The `options` parameter is an object that supports various properties to customize the form generation process. The available options are:

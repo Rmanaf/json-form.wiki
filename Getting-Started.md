@@ -1,10 +1,8 @@
 ## Installation
 
-You can choose one of the following options to instalmel the JSON Form Generator:
+Choose one of the following options to install the package:
 
 ### Install via NPM
-
-To install the JSON Form Generator using NPM, run the following command in your project's root directory:
 
 ```bash 
 npm install @rmanaf/json-form
@@ -12,97 +10,75 @@ npm install @rmanaf/json-form
 
 ### From CDN
 
-To include the JSON Form Generator directly in your HTML document using a CDN, add the following script tag within the `<head>` tag of your HTML document:
+Add the following script tag within the `<head>` tag of your HTML document:
 
 ```html 
-<script src="//cdn.jsdelivr.net/npm/@rmanaf/json-form@latest/dist/json-form.min.js" 
-   integrity="sha384-RrJUC2mi2LWZSkCAmunhL+PRNga7t5xIbiSa3JZmNzEsP/dLbl8/TfVQ6Ddyu8bb"
+<script src="//cdn.jsdelivr.net/npm/@rmanaf/json-form@latest/dist/json-form.js" 
+   integrity="sha384-xxxxx"
    crossorigin="anonymous" ></script>
 ```
 
-### Download the Repository
+Replace the integrity value with the value from the following table that matches the file `src`.
 
-Alternatively, you can download the entire repository and upload the `dist` folder to your server. To clone the repository, run the following command in your terminal or command prompt:
+#### JsonForm `v1.1.1` SRI Table 
 
-```bash 
-gh repo clone rmanaf/json-form
-```
+| File | Integrity |
+| --- | --- |
+| `dist/json-form.js` | `sha384-LoG6rBBBDMEMORy2OlMtoZhFq2pSKRudjOeBocGCfLkeahBhubW5zNB7jzVztXbg` |
+| `dist/extensions/modifiers.es.js` | `sha384-26vq+EQx9i3u4+R8Ly8Zt7gU3vER4l/leQVSWZc3nLbMEu94Se2vbi0LmI9XrLf/` |
+| `dist/extensions/modifiers.js` | `sha384-wBcG2fQMkqVIIxAhrfjamLF5sU4y5aPdyM6f0Og13Hivo66QWSdtYOIPv0I0mqbR` |
+| `dist/extensions/validators.es.js` | `sha384-3bc+oyeMHXzJeBp7mcHlYWEAgmffLu7genQfsfDDeWrvQgCcUQW23ehlqgRkO48h` |
+| `dist/extensions/validators.js` | `sha384-Eet2JoMAhEnEhyQsbS4gYyHbP7FzTo3UT5yN2Cnt0Jp8CWa3I6rcInd9YUFcvbzJ` |
+| `dist/json-form.bundle.es.js` | `sha384-NKreLztY7BWQHg6dpJkGcmpH0POhaM4cHSNrk/wYMwd7mqs99oCutXnML2ku1Xwk` |
+| `dist/json-form.bundle.js` | `sha384-2Rcbfhj1i3neoIX6mnDBurYZXPaWgOAhIP6dN4IlPxNKFjF6yVDHieE39wJnG6ou` |
+| `dist/json-form.es.js` | `sha384-VSRIzzLU0M3LKPCc3EMuRht3pZ5esEKq3SGenO4kXjCw/9wOJtvwhHcY1lxakL7x` |
+| `dist/templates/bs5.es.js` | `sha384-I6jTONfDiNektlLXmnfulhmYBU8OBwfIvKw/rwOWETZUvU+T+l57/Tyr4RlOv599` |
+| `dist/templates/bs5.js` | `sha384-g9f7CaMKfumHd7qaFfrRpAZTzIzUkQPPirHJMMgLTBQYfkDzuu56gVmtT0xU/2rZ` |
 
-**Note:** The `gh` command-line tool is required for the above command. If you don't have it installed, follow the instructions below.
-
-Installing `gh` Command-Line Tool
----------------------------------
-
-If you don't have the `gh` command-line tool installed, you can install it by following these steps:
-
-### On macOS:
-
-1.  Open Terminal.
-2.  Check if Homebrew is installed by running `brew --version`.
-3.  If Homebrew is not installed, follow the installation instructions on the [Homebrew website](https://brew.sh/).
-4.  Install `gh` using Homebrew:
-
-```bash 
-brew install gh
-```
-
-### On Windows:
-
-1.  Download the Windows installer for `gh` from the [GitHub releases page](https://github.com/cli/cli/releases).
-2.  Run the installer and follow the installation instructions.
-
-### On Linux:
-
-1.  Visit the [GitHub releases page](https://github.com/cli/cli/releases) to find the appropriate installation method for your Linux distribution.
-
-After installing the `gh` command-line tool, you can proceed with cloning the JSON Form Generator repository.
-
-
-***
 
 ## Usage
 
-To get started with JSON Form Generator, you can use the `JsonForm.create` function to create a new instance. The function takes three parameters:
+To get started with JSON Form Generator, use `JsonForm.create` or `JsonForm.asyncCreate` to create a new instance.
 
 ```js
 JsonForm.create(data: string | object, options?: object, target?: string);
 ```
 
-*   `data`: This can be either a JSON string or an object containing the data that you want to use for form generation.
+*   `data`: A JSON string or an object.
     ```js 
-    // For example, you can create an instance using a JSON string:
+    // Create an instance using a JSON string:
     const editor_1 = JsonForm.create('{ "key": "value" }');
 
-    // Or you can create an instance using an object:
+    // Create an instance using an object:
     var data = { "key": "value" }; 
     const editor_2 = JsonForm.create(data);
     ```
 
-*   `options`: The `options` parameter is an object that supports various properties to customize the form generation process. The available options are:
+*   `options`: An object that supports properties for customizing the form generation process:
     
     *   `body`: (HTMLElement, default: `document.body`) The element to which the form content will be appended.
         
-    *   `model`: (string, default: " ") The model specifies which subset of the input data to use for form generation. So, you can create multiple instances of the JSON Form Generator with different models from a single object. By specifying different models, you can generate forms containing specific subsets of the data, tailoring each form to suit different requirements.
+    *   `model`: (string, default: " ") Specifies which subset of the input data to use for form generation. You can create multiple JSON Form Generator instances with different models from a single object.
         
-    *   `exclude`: (string\[\], default: \[\]) Paths that should not be included in the form can be specified using strings or regular expressions. (e.g. data.model.property or /.+/)
+    *   `exclude`: (string\[\], default: \[\]) Paths that should not be included in the form. Paths can be strings or regular expressions. For example: `data.model.property` or `/.+/`.
         
-    *   `labels`: (object, default: {}) A list of labels associated with each field. If you are using templates, you can use the `{{label}}` variable to display the label.
+    *   `labels`: (object, default: {}) Labels associated with each field. If you are using templates, use the `{{label}}` variable to display the label.
         
-    *   `sections`: (object, default: {}) You can use the `sections` property to group fields. The section list contains the section name as the key and an object as the value that supports the following properties:
+    *   `sections`: (object, default: {}) Groups fields into sections. Each section uses the section name as the key and an object as the value. The value supports the following properties:
         
-        *   `children`: (string\[\], default: \[\]) A list containing paths that will be grouped in this section. (e.g. data.model.property or /.+/)
+        *   `children`: (string\[\], default: \[\]) Paths that will be grouped in this section. For example: `data.model.property` or `/.+/`.
             
-        *   `template`: (string, default: "section") The node name of this section. (e.g. tr) or HTML string (e.g. `<tr></tr>`).
+        *   `template`: (string, default: "section") The node name for this section, such as `tr`, or an HTML string, such as `<tr></tr>`.
             
-        *   `repeat`: (boolean, default: false) If true, the section will be repeated for each child.
+        *   `repeat`: (boolean, default: false) If true, the section is repeated for each child.
             
-        *   `merge`: (boolean, default: false) For arrays of objects, all the properties of each object will be placed in this section.
+        *   `merge`: (boolean, default: false) For arrays of objects, all properties of each object are placed in this section.
             
-    *   `types`: (object, default: {}) The type that will be used for the input. By default, the input type is associated with the property type. For example, for a property type of "string", the output will be `<input type="text"/>`, for "number" it will be `<input type="number"/>`, and for "boolean" it will be `<input type="checkbox"/>`. You can use the `{{inputType}}` variable to put the input type in the template.
+    *   `types`: (object, default: {}) The type used for each input. By default, the input type is based on the property type. For example, a `string` property creates `<input type="text"/>`, a `number` property creates `<input type="number"/>`, and a `boolean` property creates `<input type="checkbox"/>`. Use the `{{inputType}}` variable to insert the input type into a template.
         
-    *   `attributes`: (object, default: {}) The list of attributes for each input. For example, you can use the `placeholder` attribute to set the placeholder for an input.
+    *   `attributes`: (object, default: {}) Attributes for each input. For example, use the `placeholder` attribute to set an input placeholder.
         
-    *   `templates`: (object, default: {}) List of template IDs to use for the fields. For example:
+    *   `templates`: (object, default: {}) Template IDs to use for fields. For example:
         
         ```js
         const options = {     
@@ -112,7 +88,7 @@ JsonForm.create(data: string | object, options?: object, target?: string);
         }
         ```
 
-        You can use templates to customize the form's appearance. Here is an example template:
+        Templates let you customize the form's appearance. Here is an example:
 
         ```js
         <template id="template-id">
@@ -120,9 +96,9 @@ JsonForm.create(data: string | object, options?: object, target?: string);
         </template>
         ```
 
-        This template defines an input element with a placeholder. The `{{id}}` and `{{inputType}}` variables will be replaced by the actual ID and input type when the form is generated.
+        This template defines an input element with a placeholder. The `{{id}}` and `{{inputType}}` variables are replaced with the generated ID and input type.
 
-    *   `meta`: (object, default: {}) To define more variables for use in templates, you can use the `meta` attribute. The meta value can be a function.
+    *   `meta`: (object, default: {}) Defines additional variables for templates. A meta value can be a function.
         
         ```js
         const options = {
@@ -133,7 +109,7 @@ JsonForm.create(data: string | object, options?: object, target?: string);
                   "foo.bar": {
                      "path": (args) => {
                          // args.id is the element ID.
-                         // args.inputType is the input type. (text, number, password, checkbox, etc.)
+                         // args.inputType is the input type. (text, number, password, checkbox, and so on.)
                          // args.type is the property type.
                          // args.label is the input label.
                          // args.value is the current value of the input.
@@ -145,6 +121,6 @@ JsonForm.create(data: string | object, options?: object, target?: string);
         }
         ```
         
-    *   `events`: (object, default: { "_" : "keyup keypress blur change", "_\-number" : "keyup keypress blur change mouseup" }) The input events. You can define custom events for specific inputs.
+    *   `events`: (object, default: { "_" : "keyup keypress blur change", "_\-number" : "keyup keypress blur change mouseup" }) Input events. You can define custom events for specific inputs.
         
-*   `target` (optional): Json Form Generator will automatically print the form values in the target element. You can use it for debugging or sending JSON through a form.
+*   `target` (optional): JSON Form Generator automatically prints the form values in the target element. You can use this for debugging or for sending JSON through a form.

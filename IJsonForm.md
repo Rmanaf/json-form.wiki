@@ -1,18 +1,18 @@
-The `IJsonForm` interface defines the methods available for interacting with a JsonForm instance.
+The `IJsonForm` interface defines the properties and methods available for interacting with a JsonForm instance.
 
-## Getters
+## Properties
 
 ### `IJsonForm::value`
 
-The 'value' getter retrieves the value associated with the current model. If no model is defined, it returns the entire data object.
+The `value` getter returns the value associated with the current model. If no model is defined, it returns the entire data object.
 
-**Returns:** `any` - The value associated with the current model or the entire data object.
+**Returns:** `any` - The value associated with the current model, or the entire data object.
 
 ---
 
 ### `IJsonForm::body`
 
-The 'body' getter returns the HTML body element associated with the form.
+The `body` getter returns the HTML body element associated with the form.
 
 **Returns:** `HTMLElement` - The HTML body element.
 
@@ -20,7 +20,7 @@ The 'body' getter returns the HTML body element associated with the form.
 
 ### `IJsonForm::model`
 
-The 'model' getter returns the current model name.
+The `model` getter returns the current model name.
 
 **Returns:** `string` - The current model name.
 
@@ -28,15 +28,15 @@ The 'model' getter returns the current model name.
 
 ### `IJsonForm::ownerDocument`
 
-The 'ownerDocument' getter retrieves the document object associated with the owner of the form's body element.
+The `ownerDocument` getter returns the document object associated with the form's body element.
 
-**Returns:** `Document` - The document object associated with the owner of the form's body element.
+**Returns:** `Document` - The owner document for the form body.
 
 ---
 
 ### `IJsonForm::data`
 
-The 'data' getter returns the internal data stored in the class instance.
+The `data` getter returns the internal data stored in the JsonForm instance.
 
 **Returns:** `any` - The internal data object.
 
@@ -44,7 +44,7 @@ The 'data' getter returns the internal data stored in the class instance.
 
 ### `IJsonForm::json`
 
-The 'json' getter returns a JSON string representation of the internal data.
+The `json` getter returns a JSON string representation of the internal data.
 
 **Returns:** `string` - A JSON string representing the internal data.
 
@@ -52,7 +52,7 @@ The 'json' getter returns a JSON string representation of the internal data.
 
 ### `IJsonForm::raw`
 
-The 'raw' getter returns the raw data stored in the class instance.
+The `raw` getter returns the raw data stored in the JsonForm instance.
 
 **Returns:** `any` - The raw data object.
 
@@ -60,21 +60,21 @@ The 'raw' getter returns the raw data stored in the class instance.
 
 ### `IJsonForm::find(...paths)`
 
-Finds HTML elements within the form based on provided paths.
+Finds HTML elements within the form based on the provided paths.
 
 **Parameters:**
-- `...paths` - An array of paths to search for within the form.
+- `...paths: string[]` - Paths to search for within the form.
 
-**Returns:** `HTMLElement[] | undefined` - An array of HTML elements that match the provided paths.
+**Returns:** `HTMLElement[] | undefined` - Matching HTML elements, or `undefined` if no elements are found.
 
 ---
 
 ### `IJsonForm::getLabel(path)`
 
-Retrieves the label associated with a form field based on its path.
+Retrieves the label associated with a form field.
 
 **Parameters:**
-- `path` - The path of the form field.
+- `path: string` - The path of the form field.
 
 **Returns:** `string` - The label associated with the specified form field.
 
@@ -85,7 +85,7 @@ Retrieves the label associated with a form field based on its path.
 Retrieves the type of a form element.
 
 **Parameters:**
-- `[element]` - The HTML element or path of the form element.
+- `element?: HTMLElement | string` - The HTML element or path of the form element.
 
 **Returns:** `string` - The type of the specified form element.
 
@@ -96,15 +96,63 @@ Retrieves the type of a form element.
 Retrieves the path of a form element.
 
 **Parameters:**
-- `[element]` - The HTML element or path of the form element.
+- `element?: HTMLElement | string` - The HTML element or path of the form element.
 
 **Returns:** `string` - The path of the specified form element.
 
 ---
 
+### `IJsonForm::getSection(key)`
+
+Retrieves the section information for the provided section key.
+
+**Parameters:**
+- `key: string` - The section key to look up.
+
+**Returns:** `ISectionElement | undefined` - The matching section element, or `undefined` if it is not found.
+
+---
+
+### `IJsonForm::getNodeByDataValue(key, value)`
+
+Finds elements whose bound data matches the provided key/value pair.
+
+**Parameters:**
+- `key: string` - The data key to match.
+- `value: unknown` - The expected value for the data key.
+
+**Returns:** `HTMLElement[]` - Matching DOM elements.
+
+---
+
+### `IJsonForm::getNodeByDataKey(key)`
+
+Finds elements associated with a specific data key.
+
+**Parameters:**
+- `key: string` - The data key to search for.
+
+**Returns:** `HTMLElement[]` - Matching DOM elements.
+
+---
+
+### `IJsonForm::getParentSections(node, [level])`
+
+Retrieves the parent section names for a node up to an optional nesting depth.
+
+**Parameters:**
+- `node: HTMLElement` - The DOM node to inspect.
+- `level?: number` - Optional maximum parent depth to inspect.
+
+**Returns:** `string[]` - The parent section names for the node.
+
+---
+
 ### `IJsonForm::destroy()`
 
-Destroys the JsonForm instance, cleaning up resources.
+Destroys the JsonForm instance and cleans up resources.
+
+**Returns:** `void`
 
 ---
 
@@ -113,9 +161,11 @@ Destroys the JsonForm instance, cleaning up resources.
 Registers an event listener for a specified event type.
 
 **Parameters:**
-- `type` - The type of event to listen for.
-- `listener` - The event listener to execute when the event occurs.
-- `[options]` - Optional settings for the event listener.
+- `type: string` - The type of event to listen for.
+- `listener: EventListenerOrEventListenerObject` - The event listener to run when the event occurs.
+- `options?: boolean | AddEventListenerOptions` - Optional settings for the event listener.
+
+**Returns:** `IJsonForm` - The current JsonForm instance.
 
 ---
 
@@ -124,8 +174,10 @@ Registers an event listener for a specified event type.
 Dispatches a custom event with optional data.
 
 **Parameters:**
-- `type` - The type of the event to dispatch.
-- `[detail]` - Optional data to include in the event.
+- `type: string` - The type of event to dispatch.
+- `detail?: any` - Optional data to include in the event.
+
+**Returns:** `void`
 
 ---
 
@@ -134,38 +186,71 @@ Dispatches a custom event with optional data.
 Sets a configuration option.
 
 **Parameters:**
-- `o` - The name of the option to set.
-- `v` - The value to set for the option.
+- `o: string` - The name of the option to set.
+- `v: any` - The value to set for the option.
+
+**Returns:** `void`
 
 ---
 
 ### `IJsonForm::clear()`
 
-Clears the form, resetting it to its initial state.
+Clears the form and resets it to its initial state.
+
+**Returns:** `void`
+
+---
+
+### `IJsonForm::reset(model)`
+
+Resets the form data for a specific model to its initial state.
+
+**Parameters:**
+- `model: string` - The model to reset.
+
+**Returns:** `any` - The updated form data after resetting.
 
 ---
 
 ### `IJsonForm::hasModel()`
 
-Checks if the form has a defined model.
+Checks whether the form has a defined model.
 
-**Returns:** `boolean` - True if a model is defined, false otherwise.
+**Returns:** `boolean` - `true` if a model is defined; otherwise, `false`.
 
 ---
 
 ### `IJsonForm::update()`
 
-Updates the form with current data and triggers associated events.
+Rebuilds the form based on the current data model. This clears existing input fields, checks the values for the current model, updates the form with new input fields, and dispatches an `updated` event.
+
+**Returns:** `void`
+
+---
+
+### `IJsonForm::render()`
+
+Renders the form and initializes its extensions.
+
+**Returns:** `void`
+
+---
+
+### `IJsonForm::tidy()`
+
+Removes rendered form body content, including preloaders and temporary UI elements.
+
+**Returns:** `IJsonForm` - The current JsonForm instance.
 
 ---
 
 ### `IJsonForm::getElementData(element, ...properties)`
 
-Retrieves stored data from an HTML element based on specified properties.
+Retrieves stored data from an HTML element based on the specified properties.
 
 **Parameters:**
-- `element` - The HTML element from which to retrieve data.
-- `...properties` - The properties to retrieve from the element.
+- `element: any` - The element from which to retrieve data.
+- `...properties: string[]` - The properties to retrieve from the element.
 
 **Returns:** `any` - An object containing the retrieved data.
 
@@ -176,19 +261,44 @@ Retrieves stored data from an HTML element based on specified properties.
 Stores data within an HTML element.
 
 **Parameters:**
-- `element` - The HTML element to store data in.
-- `data` - The data to store in the element.
+- `element: any` - The element to store data in.
+- `data: Record<string, any>` - The data to store in the element.
+
+**Returns:** `void`
 
 ---
 
 ### `IJsonForm::filterInputName(path)`
 
-Filters and modifies the input name based on specified rules and options.
+Filters and modifies the input name based on configured rules and options.
 
 **Parameters:**
-- `path` - The path used to determine the input name.
+- `path: string` - The path used to determine the input name.
 
 **Returns:** `string` - The modified input name.
+
+---
+
+### `IJsonForm::filterNewInputElement([dict])`
+
+Builds and returns a new input element using the provided template data.
+
+**Parameters:**
+- `dict?: any` - Optional values used to customize the generated element.
+
+**Returns:** `HTMLElement` - The created input element.
+
+---
+
+### `IJsonForm::filterSections(sections, [dict])`
+
+Filters and transforms section definitions using the supplied template data.
+
+**Parameters:**
+- `sections: any` - The section definitions to process.
+- `dict?: any` - Optional context values used during filtering.
+
+**Returns:** `any` - The filtered section definitions.
 
 ---
 
@@ -196,30 +306,18 @@ Filters and modifies the input name based on specified rules and options.
 
 Updates the target element with form data.
 
+**Returns:** `void`
+
 ---
 
 ### `IJsonForm::filterTargetValue(value)`
 
-Filters the target value based on specified rules and options.
+Filters the target value based on configured rules and options.
 
 **Parameters:**
-- `value` - The target value to filter.
+- `value: string` - The target value to filter.
 
 **Returns:** `string` - The filtered target value.
-
----
-
-### `IJsonForm::pathIncludes(path, paths, [type], [checkAncestors])`
-
-Checks if a path is included in a list of paths, optionally considering ancestors.
-
-**Parameters:**
-- `path` - The path to check for inclusion.
-- `paths` - The list of paths to compare against.
-- `[type]` - (Optional) The type of path.
-- `[checkAncestors]` - (Optional) Indicates whether to check ancestors.
-
-**Returns:** `any` - True if the path is included, false otherwise.
 
 ---
 
@@ -228,8 +326,8 @@ Checks if a path is included in a list of paths, optionally considering ancestor
 Attaches and initializes a JsonForm extension.
 
 **Parameters:**
-- `ext` - The constructor of the extension to attach.
-- `...args` - Additional arguments to pass to the extension's initialization.
+- `ext: ExtensionConstructor<T>` - The constructor of the extension to attach.
+- `...args: any[]` - Additional arguments to pass to the extension initialization.
 
 **Returns:** `IJsonForm` - The JsonForm instance with the extension attached and initialized.
 
@@ -240,8 +338,6 @@ Attaches and initializes a JsonForm extension.
 Retrieves an attached extension.
 
 **Parameters:**
-- `ext` - The constructor of the extension to retrieve.
+- `ext: ExtensionConstructor<T>` - The constructor of the extension to retrieve.
 
-**Returns:** `T | undefined` - The extension instance if attached, undefined otherwise.
-
----
+**Returns:** `T | undefined` - The extension instance if attached; otherwise, `undefined`.

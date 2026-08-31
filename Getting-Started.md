@@ -20,25 +20,25 @@ Add the following script tag within the `<head>` tag of your HTML document:
 
 Replace the integrity value with the value from the following table that matches the file `src`.
 
-#### JsonForm `v1.1.1` SRI Table 
+#### JsonForm SRI v1.1.2
 
 | File | Integrity |
 | --- | --- |
-| `dist/json-form.js` | `sha384-LoG6rBBBDMEMORy2OlMtoZhFq2pSKRudjOeBocGCfLkeahBhubW5zNB7jzVztXbg` |
-| `dist/extensions/modifiers.es.js` | `sha384-26vq+EQx9i3u4+R8Ly8Zt7gU3vER4l/leQVSWZc3nLbMEu94Se2vbi0LmI9XrLf/` |
-| `dist/extensions/modifiers.js` | `sha384-wBcG2fQMkqVIIxAhrfjamLF5sU4y5aPdyM6f0Og13Hivo66QWSdtYOIPv0I0mqbR` |
-| `dist/extensions/validators.es.js` | `sha384-3bc+oyeMHXzJeBp7mcHlYWEAgmffLu7genQfsfDDeWrvQgCcUQW23ehlqgRkO48h` |
-| `dist/extensions/validators.js` | `sha384-Eet2JoMAhEnEhyQsbS4gYyHbP7FzTo3UT5yN2Cnt0Jp8CWa3I6rcInd9YUFcvbzJ` |
-| `dist/json-form.bundle.es.js` | `sha384-NKreLztY7BWQHg6dpJkGcmpH0POhaM4cHSNrk/wYMwd7mqs99oCutXnML2ku1Xwk` |
-| `dist/json-form.bundle.js` | `sha384-2Rcbfhj1i3neoIX6mnDBurYZXPaWgOAhIP6dN4IlPxNKFjF6yVDHieE39wJnG6ou` |
-| `dist/json-form.es.js` | `sha384-VSRIzzLU0M3LKPCc3EMuRht3pZ5esEKq3SGenO4kXjCw/9wOJtvwhHcY1lxakL7x` |
-| `dist/templates/bs5.es.js` | `sha384-I6jTONfDiNektlLXmnfulhmYBU8OBwfIvKw/rwOWETZUvU+T+l57/Tyr4RlOv599` |
-| `dist/templates/bs5.js` | `sha384-g9f7CaMKfumHd7qaFfrRpAZTzIzUkQPPirHJMMgLTBQYfkDzuu56gVmtT0xU/2rZ` |
+| `dist/extensions/modifiers.es.js` | `sha384-EMyFWzjitzar5eRawZTTZQlyKqvKmFLyQVNETlPY0Sz6sx+4hMdjjPzTa1dWOyqE` |
+| `dist/extensions/modifiers.js` | `sha384-CguCZEfZDhN5dSOeH8myshU2tIvAxI5bWtXK+Uh1+yzGMWhkaQULmkkjRmjXBpqr` |
+| `dist/extensions/validators.es.js` | `sha384-l02n5L2s41LHGGiauwAdnwidcu5Mmn+2K3pwAv3c7ySbSlzeX9VTuYFySjfn34py` |
+| `dist/extensions/validators.js` | `sha384-uHggGrv9Ji4sWnZEUNqJM0NCLy/qYN7nJ9kZWEhTsv0a7pyirjyYgrLI7kg8Havu` |
+| `dist/json-form.bundle.es.js` | `sha384-UVIiGw1O5i6OYmOre7Kv+wbx7zyD933S+ISJtxoV3DB9OcYSyQUU5FEbUiGaGdXN` |
+| `dist/json-form.bundle.js` | `sha384-Ei/l8u0mF4dAQJvtReqwZkVwPBuHMGUQxrff3tGhCzwmUxj5MsFrlGi+nL+zRwuP` |
+| `dist/json-form.es.js` | `sha384-eq2LOwWxkHIDCEpmCb1LIUyYthuiQrHoUVrSOj/AGhD4QA5pPqAGO8vAPjGY/pYz` |
+| `dist/json-form.js` | `sha384-PeU87n4MsL1AyzJnNVVY4OzrrgC54v4WOGkq7c6v5SmXc8ybhT2PvOenXaXaus12` |
+| `dist/templates/bs5.es.js` | `sha384-4hTfGUIJZh7uDb3dF7SSA7PK0fhso697OXeOPCZfFEqDZ2rD6ZSNjikAzVXlHq/L` |
+| `dist/templates/bs5.js` | `sha384-pjF9pRiVHcOqdExYs1e8C/YqjyUXAhU7ndaOex103CwD+tYB/IChyhMjY2o6v4+Q` |
 
 
 ## Usage
 
-To get started with JSON Form Generator, use `JsonForm.create` or `JsonForm.asyncCreate` to create a new instance.
+To get started with JSON Form Generator, use `JsonForm.create` or `JsonForm.createAsync` to create a new instance.
 
 ```js
 JsonForm.create(data: string | object, options?: object, target?: string);
